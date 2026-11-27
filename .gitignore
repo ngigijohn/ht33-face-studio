@@ -1,0 +1,12 @@
+# This repository publishes only HT33 Face Studio (editor/ and tools/).
+# Everything else in this folder (Android app, vendor SDK, official face library,
+# device info, local paths) stays private.
+/*
+!/.gitignore
+!/README.md
+!/netlify.toml
+!/editor/
+!/tools/
+tools/__pycache__/
+*.pyc
+.netlify

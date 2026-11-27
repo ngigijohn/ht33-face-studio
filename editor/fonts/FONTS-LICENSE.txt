@@ -1,0 +1,10 @@
+The font files in this folder come from Google Fonts (https://fonts.google.com) and are
+redistributed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org).
+Copyright remains with the respective font authors listed on each font's Google Fonts page:
+
+Inter, Poppins, Montserrat, Oswald, Bebas Neue, Teko, Rajdhani, Orbitron, Michroma, Audiowide,
+Russo One, Exo 2, Black Ops One, Righteous, Roboto Mono, Share Tech Mono, Pacifico,
+Dancing Script, Cinzel, Playfair Display, JetBrains Mono.
+
+The fonts are unmodified (latin subset as served by Google Fonts). They may be used, bundled
+and redistributed freely; they may not be sold on their own.

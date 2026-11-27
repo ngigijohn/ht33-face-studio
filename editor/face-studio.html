@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HT33 Face Studio</title>
+<meta name="theme-color" content="#10131a">
+<meta name="description" content="Design custom watch faces for the HT33 and export them as .bin files.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/studio.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo"><svg viewBox="0 0 24 24"><path d="M9 6h6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3zM9 6l1-3h4l1 3M9 18l1 3h4l1-3M12 9v3l2 1.5"/></svg></span><b>Face Studio</b><small>HT33</small></div>
+  <button id="mFile" class="tbtn">File <svg class="ic"><use href="#i-chev-down"/></svg></button>
+  <input id="faceName" spellcheck="false" title="Face name">
+  <div class="tgroup">
+    <button id="btnUndo" class="ib" title="Undo (Ctrl+Z)"><svg class="ic"><use href="#i-undo"/></svg></button>
+    <button id="btnRedo" class="ib" title="Redo (Ctrl+Y)"><svg class="ic"><use href="#i-redo"/></svg></button>
+  </div>
+  <div class="spacer"></div>
+  <span id="saveState" class="savestate"></span>
+  <button id="btnUpdate" class="tbtn update" hidden title="A newer version is ready"><svg class="ic"><use href="#i-reset"/></svg> Update</button>
+  <button id="btnInstall" class="tbtn" hidden title="Install Face Studio as an app on this computer"><svg class="ic"><use href="#i-download"/></svg> Install app</button>
+  <button id="mExport" class="tbtn" title="Images and project files"><svg class="ic"><use href="#i-download"/></svg> Export <svg class="ic"><use href="#i-chev-down"/></svg></button>
+  <button id="btnBin" class="primary" title="Build a .bin the Face Lab app can install"><svg class="ic"><use href="#i-watch"/></svg> Watch file (.bin)</button>
+  <button id="btnHelp" class="ib" title="Shortcuts and help (?)"><svg class="ic"><use href="#i-help"/></svg></button>
+</header>
+
+<main>
+  <aside class="left">
+    <div class="ltabs" id="ltabs">
+      <button data-lt="add" class="on"><svg class="ic"><use href="#i-plus"/></svg> Add</button>
+      <button data-lt="layers"><svg class="ic"><use href="#i-layers"/></svg> Layers <span id="layerCount" class="cnt"></span></button>
+    </div>
+    <div class="lpane" id="paneAdd"><div class="search"><svg class="ic"><use href="#i-search"/></svg><input id="addSearch" placeholder="Search elements…" spellcheck="false"></div><div id="palette"></div></div>
+    <div class="lpane" id="paneLayers" hidden><div id="layers"></div></div>
+  </aside>
+
+  <section class="stage">
+    <div class="ctools">
+      <div class="seg sm" id="zoomSeg"><button data-z="fit" title="Fit"><svg class="ic"><use href="#i-fit"/></svg></button><button data-z="1">1×</button><button data-z="1.5">1.5×</button><button data-z="2">2×</button><button data-z="3">3×</button></div>
+      <span class="vsep"></span>
+      <button class="ib" data-v="bezel" title="Watch bezel"><svg class="ic"><use href="#i-bezel"/></svg></button>
+      <button class="ib" data-v="guides" title="Centre lines and safe area"><svg class="ic"><use href="#i-guides"/></svg></button>
+      <button class="ib" data-v="grid" title="10 px grid"><svg class="ic"><use href="#i-grid"/></svg></button>
+      <button class="ib" data-v="clip" title="Show what falls outside the round screen"><svg class="ic"><use href="#i-outside"/></svg></button>
+      <button class="ib" data-v="snap" title="Snap to centre and other elements (Alt skips)"><svg class="ic"><use href="#i-magnet"/></svg></button>
+      <span class="vsep"></span>
+      <button class="ib" data-v="pixel" title="Real 360 px pixels"><svg class="ic"><use href="#i-pixel"/></svg></button>
+      <button class="ib" data-v="rgb565" title="16-bit colour like the watch (shows banding)"><svg class="ic"><use href="#i-palette"/></svg></button>
+      <span class="vsep"></span>
+      <button class="ib" id="refBtn" title="Reference overlay (pick one in Library)"><svg class="ic"><use href="#i-library"/></svg></button>
+      <div id="refCtl" class="refctl" hidden></div>
+    </div>
+    <div id="stageWrap">
+      <div id="bezel"><canvas id="view"></canvas></div>
+      <div id="dropHint"><div><svg class="ic"><use href="#i-upload"/></svg><b>Drop to add</b><span>Images, GIFs and fonts become assets · .json opens a project · .bin opens an official face</span></div></div>
+    </div>
+    <div class="timebar">
+      <button id="btnPlay" class="ib play" title="Play / pause animations (Space)"><svg class="ic"><use href="#i-pause"/></svg></button>
+      <div id="timeSeg"></div>
+      <div class="clock" id="clockRO" title="Watch time (with milliseconds)">10:09:30<small>.000</small></div>
+      <div id="timeCtl" class="timectl"></div>
+      <button id="btnData" class="tbtn" title="Sensor values and globals"><svg class="ic"><use href="#i-sensor"/></svg> Data</button>
+    </div>
+  </section>
+
+  <aside class="right"><div id="inspector"></div></aside>
+</main>
+
+<footer>
+  <span id="stPos">x — y —</span><span id="stPolar">∠ — r —</span><span id="stInfo"></span><span id="stFps"></span>
+</footer>
+<div id="toasts"></div>
+
+<script src="js/util.js"></script>
+<script src="js/expr.js"></script>
+<script src="js/data.js"></script>
+<script src="js/paint.js"></script>
+<script src="js/anim.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/elements.js"></script>
+<script src="js/render.js"></script>
+<script src="js/par.js"></script>
+<script src="js/binexport.js"></script>
+<script src="js/templates.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
